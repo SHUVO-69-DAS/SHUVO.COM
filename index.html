@@ -1,300 +1,262 @@
 <!doctype html>
 <html lang="en">
-<!-- SHUVO HERO FORCE-MOUNT PATCH -->
-<style id="shuvo-hero-force-css">
-  :root {
-    --shuvo-accent: #FFD700;
-    --shuvo-accent-soft: rgba(255, 215, 0, 0.28);
-    --shuvo-gold-deep: #DAA520;
-    --shuvo-bg: #000000;
-  }
-
-  #shuvo-hero-force {
-    position: relative;
-    z-index: 50;
-    width: 100%;
-    min-height: 92vh;
-    background:
-      radial-gradient(circle at 55% 45%, var(--shuvo-accent-soft), transparent 56%),
-      var(--shuvo-bg);
-    color: #ffffff;
-    overflow: hidden;
-    display: grid;
-    grid-template-columns: minmax(220px, 1fr) minmax(260px, 1.35fr) minmax(200px, 0.85fr);
-    align-items: center;
-    gap: 24px;
-    padding: 56px clamp(20px, 4vw, 64px);
-    box-sizing: border-box;
-    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    border-bottom: 1px solid rgba(255, 215, 0, 0.22);
-  }
-
-  #shuvo-hero-force .shuvo-word {
-    position: absolute;
-    inset: 50% auto auto 50%;
-    transform: translate(-50%, -48%);
-    font-size: clamp(5rem, 18vw, 17rem);
-    font-weight: 900;
-    letter-spacing: -0.04em;
-    line-height: 0.85;
-    color: var(--shuvo-accent);
-    text-transform: uppercase;
-    user-select: none;
-    pointer-events: none;
-    z-index: 1;
-    transition: color 0.7s ease, text-shadow 0.7s ease;
-    text-shadow: 0 0 38px var(--shuvo-accent-soft);
-    white-space: nowrap;
-  }
-
-  #shuvo-hero-force .shuvo-col {
-    position: relative;
-    z-index: 2;
-  }
-
-  #shuvo-hero-force .shuvo-eyebrow {
-    font-style: italic;
-    font-size: clamp(1.1rem, 2vw, 1.6rem);
-    color: var(--shuvo-gold-deep);
-    margin-bottom: 6px;
-  }
-
-  #shuvo-hero-force .shuvo-name {
-    font-size: clamp(2.2rem, 4.2vw, 3.8rem);
-    font-weight: 900;
-    line-height: 0.96;
-    text-transform: uppercase;
-    color: #ffffff;
-    margin: 0 0 16px;
-  }
-
-  #shuvo-hero-force .shuvo-name span {
-    color: var(--shuvo-accent);
-    transition: color 0.7s ease;
-  }
-
-  #shuvo-hero-force .shuvo-role {
-    font-size: 0.88rem;
-    font-weight: 700;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--shuvo-accent);
-    margin-bottom: 10px;
-    transition: color 0.7s ease;
-  }
-
-  #shuvo-hero-force .shuvo-desc {
-    max-width: 34ch;
-    font-size: 0.95rem;
-    line-height: 1.55;
-    color: rgba(255, 255, 255, 0.84);
-    margin: 0 0 22px;
-  }
-
-  #shuvo-hero-force .shuvo-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    padding: 12px 24px;
-    border-radius: 999px;
-    background: var(--shuvo-accent);
-    color: #000000;
-    font-weight: 800;
-    text-decoration: none;
-    transition: background 0.7s ease;
-  }
-
-  #shuvo-hero-force .shuvo-center {
-    display: flex;
-    justify-content: center;
-    align-items: flex-end;
-    align-self: stretch;
-  }
-
-  #shuvo-hero-force .shuvo-portrait {
-    max-height: 78vh;
-    width: auto;
-    max-width: 100%;
-    object-fit: contain;
-    filter: contrast(1.06) drop-shadow(0 18px 42px rgba(0, 0, 0, 0.88));
-  }
-
-  #shuvo-hero-force .shuvo-right {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-end;
-    gap: 18px;
-    text-align: right;
-  }
-
-  #shuvo-hero-force .shuvo-stat-num {
-    font-size: clamp(2rem, 3.4vw, 3rem);
-    font-weight: 900;
-    color: var(--shuvo-accent);
-    line-height: 1;
-    transition: color 0.7s ease;
-  }
-
-  #shuvo-hero-force .shuvo-stat-label {
-    font-size: 0.75rem;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: rgba(255, 255, 255, 0.76);
-  }
-
-  #shuvo-hero-force .shuvo-hire {
-    margin-top: 8px;
-    padding: 10px 22px;
-    border-radius: 999px;
-    border: 1px solid var(--shuvo-accent);
-    color: #ffffff;
-    background: rgba(0, 0, 0, 0.72);
-    text-decoration: none;
-    font-weight: 700;
-    transition: border-color 0.7s ease;
-  }
-
-  @media (max-width: 900px) {
-    #shuvo-hero-force {
-      grid-template-columns: 1fr;
-      text-align: center;
-    }
-    #shuvo-hero-force .shuvo-right {
-      align-items: center;
-      text-align: center;
-    }
-    #shuvo-hero-force .shuvo-desc {
-      margin-inline: auto;
-    }
-  }
-</style>
-
-<script>
-  (function () {
-    function mountHero() {
-      if (document.getElementById("shuvo-hero-force")) return;
-      var root = document.getElementById("root");
-      var section = document.createElement("section");
-      section.id = "shuvo-hero-force";
-      section.innerHTML =
-        '<div class="shuvo-word" aria-hidden="true">SHUVO</div>' +
-        '<div class="shuvo-col">' +
-          '<div class="shuvo-eyebrow">Hello, I\'m</div>' +
-          '<h1 class="shuvo-name">SHUVO <span>DAS</span></h1>' +
-          '<div class="shuvo-role">Web Developer, E-Commerce Specialist &amp; SEO Trainer</div>' +
-          '<p class="shuvo-desc">Learning something new every day. WordPress, WooCommerce, Technical SEO &amp; AEO/GEO.</p>' +
-          '<a class="shuvo-btn" href="#work">See My Work ↓</a>' +
-        '</div>' +
-        '<div class="shuvo-col shuvo-center">' +
-          '<img class="shuvo-portrait" src="https://via.placeholder.com/520x680.png?text=SHUVO+PHOTO" alt="Shuvo Das" />' +
-        '</div>' +
-        '<div class="shuvo-col shuvo-right">' +
-          '<div><div class="shuvo-stat-num">600h</div><div class="shuvo-stat-label">Freelancing Training</div></div>' +
-          '<div><div class="shuvo-stat-num">100%</div><div class="shuvo-stat-label">SEO &amp; Speed Focus</div></div>' +
-          '<a class="shuvo-hire" href="#contact">Hire me ↗</a>' +
-        '</div>';
-
-      if (root && root.parentNode) {
-        root.parentNode.insertBefore(section, root);
-      } else {
-        document.body.prepend(section);
-      }
-    }
-
-    var isGold = true;
-    function switchAccent() {
-      var el = document.documentElement;
-      if (isGold) {
-        el.style.setProperty("--shuvo-accent", "#FFD700");
-        el.style.setProperty("--shuvo-accent-soft", "rgba(255, 215, 0, 0.28)");
-      } else {
-        el.style.setProperty("--shuvo-accent", "#FF1E38");
-        el.style.setProperty("--shuvo-accent-soft", "rgba(255, 30, 56, 0.28)");
-      }
-      isGold = !isGold;
-    }
-
-    mountHero();
-    switchAccent();
-    setInterval(switchAccent, 6000);
-
-    var observer = new MutationObserver(function () {
-      mountHero();
-    });
-    observer.observe(document.body, { childList: true, subtree: false });
-  })();
-</script>
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
-    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-
-    <!-- Security Headers -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SHUVO DAS — Web Developer, E-Commerce Specialist &amp; SEO Trainer</title>
     <meta
-      http-equiv="Content-Security-Policy"
-      content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' https://i.ibb.co https://i.ibb.co.com https://images.unsplash.com data: blob:; connect-src 'self' https://*.vercel.app https://*.workers.dev; frame-ancestors 'none'; base-uri 'self'; form-action 'self' https://wa.link;"
-    />
-    <meta name="referrer" content="strict-origin-when-cross-origin" />
-
-    <!-- Performance: Preconnect & DNS Prefetch -->
-    <link rel="preconnect" href="https://i.ibb.co" crossorigin />
-    <link rel="preconnect" href="https://i.ibb.co.com" crossorigin />
-    <link rel="preconnect" href="https://images.unsplash.com" crossorigin />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="dns-prefetch" href="https://i.ibb.co" />
-    <link rel="dns-prefetch" href="https://i.ibb.co.com" />
-    <link rel="dns-prefetch" href="https://images.unsplash.com" />
-
-    <!-- Fonts (Non-blocking load) -->
-    <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"
+      name="description"
+      content="WordPress Web Developer, E-Commerce Specialist &amp; SEO Trainer. Learning something new every day."
     />
 
-    <!-- Preload LCP Hero Image -->
-    <link
-      rel="preload"
-      as="image"
-      href="https://i.ibb.co/hRZLvzr9/720-720.jpg"
-      fetchpriority="high"
-    />
+    <!-- Existing bundle styles -->
+    <link rel="stylesheet" crossorigin href="/assets/index-axDYoM6S.css" />
 
-    <!-- Fixed Favicon URL -->
-    <link rel="icon" type="image/jpeg" href="https://i.ibb.co/Dg1Nh9Wd/500-500.jpg" />
-    <title>SHUVO DAS</title>
+    <!-- SHUVO HERO PATCH (Black & Gold base + 6s Gold <-> Red auto switch) -->
+    <style id="shuvo-hero-force-css">
+      :root {
+        --shuvo-accent: #FFD700;
+        --shuvo-accent-soft: rgba(255, 215, 0, 0.28);
+        --shuvo-gold-deep: #DAA520;
+        --shuvo-bg: #000000;
+      }
 
-    <!-- Instant Piano Audio Unlocker & Default ON Enforcer -->
+      html, body {
+        margin: 0;
+        padding: 0;
+        background: var(--shuvo-bg);
+        color: #ffffff;
+        overflow-x: hidden;
+      }
+
+      #shuvo-hero-force {
+        position: relative;
+        z-index: 50;
+        width: 100%;
+        min-height: 92vh;
+        background:
+          radial-gradient(circle at 55% 45%, var(--shuvo-accent-soft), transparent 56%),
+          var(--shuvo-bg);
+        color: #ffffff;
+        overflow: hidden;
+        display: grid;
+        grid-template-columns: minmax(220px, 1fr) minmax(260px, 1.35fr) minmax(200px, 0.85fr);
+        align-items: center;
+        gap: 24px;
+        padding: 56px clamp(20px, 4vw, 64px);
+        box-sizing: border-box;
+        font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        border-bottom: 1px solid rgba(255, 215, 0, 0.22);
+      }
+
+      #shuvo-hero-force .shuvo-word {
+        position: absolute;
+        inset: 50% auto auto 50%;
+        transform: translate(-50%, -48%);
+        font-size: clamp(5rem, 18vw, 17rem);
+        font-weight: 900;
+        letter-spacing: -0.04em;
+        line-height: 0.85;
+        color: var(--shuvo-accent);
+        text-transform: uppercase;
+        user-select: none;
+        pointer-events: none;
+        z-index: 1;
+        transition: color 0.7s ease, text-shadow 0.7s ease;
+        text-shadow: 0 0 38px var(--shuvo-accent-soft);
+        white-space: nowrap;
+      }
+
+      #shuvo-hero-force .shuvo-col {
+        position: relative;
+        z-index: 2;
+      }
+
+      #shuvo-hero-force .shuvo-eyebrow {
+        font-style: italic;
+        font-size: clamp(1.1rem, 2vw, 1.6rem);
+        color: var(--shuvo-gold-deep);
+        margin-bottom: 6px;
+      }
+
+      #shuvo-hero-force .shuvo-name {
+        font-size: clamp(2.2rem, 4.2vw, 3.8rem);
+        font-weight: 900;
+        line-height: 0.96;
+        text-transform: uppercase;
+        color: #ffffff;
+        margin: 0 0 16px;
+      }
+
+      #shuvo-hero-force .shuvo-name span {
+        color: var(--shuvo-accent);
+        transition: color 0.7s ease;
+      }
+
+      #shuvo-hero-force .shuvo-role {
+        font-size: 0.88rem;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--shuvo-accent);
+        margin-bottom: 10px;
+        transition: color 0.7s ease;
+      }
+
+      #shuvo-hero-force .shuvo-desc {
+        max-width: 34ch;
+        font-size: 0.95rem;
+        line-height: 1.55;
+        color: rgba(255, 255, 255, 0.84);
+        margin: 0 0 22px;
+      }
+
+      #shuvo-hero-force .shuvo-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 12px 24px;
+        border-radius: 999px;
+        background: var(--shuvo-accent);
+        color: #000000;
+        font-weight: 800;
+        text-decoration: none;
+        transition: background 0.7s ease, transform 0.2s ease;
+      }
+
+      #shuvo-hero-force .shuvo-btn:hover {
+        transform: translateY(-2px);
+      }
+
+      #shuvo-hero-force .shuvo-center {
+        display: flex;
+        justify-content: center;
+        align-items: flex-end;
+        align-self: stretch;
+      }
+
+      #shuvo-hero-force .shuvo-portrait {
+        max-height: 78vh;
+        width: auto;
+        max-width: 100%;
+        object-fit: contain;
+        filter: contrast(1.06) drop-shadow(0 18px 42px rgba(0, 0, 0, 0.88));
+      }
+
+      #shuvo-hero-force .shuvo-right {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+        gap: 18px;
+        text-align: right;
+      }
+
+      #shuvo-hero-force .shuvo-stat-num {
+        font-size: clamp(2rem, 3.4vw, 3rem);
+        font-weight: 900;
+        color: var(--shuvo-accent);
+        line-height: 1;
+        transition: color 0.7s ease;
+      }
+
+      #shuvo-hero-force .shuvo-stat-label {
+        font-size: 0.75rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: rgba(255, 255, 255, 0.76);
+      }
+
+      #shuvo-hero-force .shuvo-hire {
+        margin-top: 8px;
+        padding: 10px 22px;
+        border-radius: 999px;
+        border: 1px solid var(--shuvo-accent);
+        color: #ffffff;
+        background: rgba(0, 0, 0, 0.72);
+        text-decoration: none;
+        font-weight: 700;
+        transition: border-color 0.7s ease;
+      }
+
+      @media (max-width: 900px) {
+        #shuvo-hero-force {
+          grid-template-columns: 1fr;
+          text-align: center;
+        }
+        #shuvo-hero-force .shuvo-right {
+          align-items: center;
+          text-align: center;
+        }
+        #shuvo-hero-force .shuvo-desc {
+          margin-inline: auto;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <div id="root"></div>
+
     <script>
       (function () {
-        try {
-          localStorage.setItem("shuvo_rebuild_sound", "on");
-        } catch (e) {}
+        // আপনার ব্যাকগ্রাউন্ড-রিমুভড ছবির লিংক এখানে বদলে নিন
+        var PORTRAIT_URL = "https://via.placeholder.com/520x680.png?text=SHUVO+PHOTO";
 
-        window.__unlockShuvoAudio = function () {
-          var Ctx = window.AudioContext || window.webkitAudioContext;
-          if (!Ctx) return;
-          if (!window.__shuvoPrewarmCtx) {
-            try {
-              window.__shuvoPrewarmCtx = new Ctx();
-            } catch (e) {}
-          }
-          if (window.__shuvoPrewarmCtx && window.__shuvoPrewarmCtx.state === "suspended") {
-            window.__shuvoPrewarmCtx.resume().catch(function () {});
-          }
-        };
+        function mountHero() {
+          if (document.getElementById("shuvo-hero-force")) return;
+          var root = document.getElementById("root");
+          var section = document.createElement("section");
+          section.id = "shuvo-hero-force";
+          section.innerHTML =
+            '<div class="shuvo-word" aria-hidden="true">SHUVO</div>' +
+            '<div class="shuvo-col">' +
+              '<div class="shuvo-eyebrow">Hello, I\'m</div>' +
+              '<h1 class="shuvo-name">SHUVO <span>DAS</span></h1>' +
+              '<div class="shuvo-role">Web Developer, E-Commerce Specialist &amp; SEO Trainer</div>' +
+              '<p class="shuvo-desc">Learning something new every day. WordPress, WooCommerce, Technical SEO &amp; AEO &amp; GEO.</p>' +
+              '<a class="shuvo-btn" href="#work">See My Work ↓</a>' +
+            '</div>' +
+            '<div class="shuvo-col shuvo-center">' +
+              '<img class="shuvo-portrait" src="' + PORTRAIT_URL + '" alt="Shuvo Das" />' +
+            '</div>' +
+            '<div class="shuvo-col shuvo-right">' +
+              '<div><div class="shuvo-stat-num">600h</div><div class="shuvo-stat-label">Freelancing Training</div></div>' +
+              '<div><div class="shuvo-stat-num">100%</div><div class="shuvo-stat-label">SEO &amp; Speed Focus</div></div>' +
+              '<a class="shuvo-hire" href="#contact">Hire me ↗</a>' +
+            '</div>';
 
-        window.__unlockShuvoAudio();
-        ["pointerdown", "touchstart", "mousedown", "keydown", "scroll", "mousemove"].forEach(function (evt) {
-          window.addEventListener(evt, window.__unlockShuvoAudio, { once: true, passive: true, capture: true });
+          if (root && root.parentNode) {
+            root.parentNode.insertBefore(section, root);
+          } else {
+            document.body.prepend(section);
+          }
+        }
+
+        var isGold = true;
+        function switchAccent() {
+          var el = document.documentElement;
+          if (isGold) {
+            el.style.setProperty("--shuvo-accent", "#FFD700");
+            el.style.setProperty("--shuvo-accent-soft", "rgba(255, 215, 0, 0.28)");
+          } else {
+            el.style.setProperty("--shuvo-accent", "#FF1E38");
+            el.style.setProperty("--shuvo-accent-soft", "rgba(255, 30, 56, 0.28)");
+          }
+          isGold = !isGold;
+        }
+
+        mountHero();
+        switchAccent();
+        setInterval(switchAccent, 6000);
+
+        var observer = new MutationObserver(function () {
+          mountHero();
         });
+        observer.observe(document.body, { childList: true, subtree: false });
       })();
     </script>
 
-    <script type="module" crossorigin src="./assets/index-DMVZa_Hg.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-axDYoM6S.css" />
-  </head>
-  <body>
-    <div id="root"></div>
+    <!-- Existing bundle script -->
+    <script type="module" crossorigin src="/assets/index-DMVZa_Hg.js"></script>
   </body>
 </html>
