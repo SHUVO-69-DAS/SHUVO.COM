@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
-  <!-- SHUVO HERO PATCH -->
-<style id="shuvo-hero-patch">
+<!-- SHUVO HERO FORCE-MOUNT PATCH -->
+<style id="shuvo-hero-force-css">
   :root {
     --shuvo-accent: #FFD700;
     --shuvo-accent-soft: rgba(255, 215, 0, 0.28);
@@ -9,25 +9,31 @@
     --shuvo-bg: #000000;
   }
 
-  .shuvo-hero {
+  #shuvo-hero-force {
     position: relative;
-    min-height: 88vh;
-    background: radial-gradient(circle at 55% 45%, var(--shuvo-accent-soft), transparent 55%), var(--shuvo-bg);
+    z-index: 50;
+    width: 100%;
+    min-height: 92vh;
+    background:
+      radial-gradient(circle at 55% 45%, var(--shuvo-accent-soft), transparent 56%),
+      var(--shuvo-bg);
     color: #ffffff;
     overflow: hidden;
     display: grid;
-    grid-template-columns: minmax(240px, 1fr) minmax(280px, 1.35fr) minmax(200px, 0.85fr);
+    grid-template-columns: minmax(220px, 1fr) minmax(260px, 1.35fr) minmax(200px, 0.85fr);
     align-items: center;
     gap: 24px;
-    padding: 48px clamp(20px, 4vw, 64px);
-    font-family: system-ui, -apple-system, sans-serif;
+    padding: 56px clamp(20px, 4vw, 64px);
+    box-sizing: border-box;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    border-bottom: 1px solid rgba(255, 215, 0, 0.22);
   }
 
-  .shuvo-hero__word {
+  #shuvo-hero-force .shuvo-word {
     position: absolute;
     inset: 50% auto auto 50%;
     transform: translate(-50%, -48%);
-    font-size: clamp(5.5rem, 19vw, 18rem);
+    font-size: clamp(5rem, 18vw, 17rem);
     font-weight: 900;
     letter-spacing: -0.04em;
     line-height: 0.85;
@@ -37,40 +43,38 @@
     pointer-events: none;
     z-index: 1;
     transition: color 0.7s ease, text-shadow 0.7s ease;
-    text-shadow: 0 0 36px var(--shuvo-accent-soft);
+    text-shadow: 0 0 38px var(--shuvo-accent-soft);
     white-space: nowrap;
   }
 
-  .shuvo-hero__left,
-  .shuvo-hero__center,
-  .shuvo-hero__right {
+  #shuvo-hero-force .shuvo-col {
     position: relative;
     z-index: 2;
   }
 
-  .shuvo-hero__eyebrow {
+  #shuvo-hero-force .shuvo-eyebrow {
     font-style: italic;
     font-size: clamp(1.1rem, 2vw, 1.6rem);
     color: var(--shuvo-gold-deep);
     margin-bottom: 6px;
   }
 
-  .shuvo-hero__name {
+  #shuvo-hero-force .shuvo-name {
     font-size: clamp(2.2rem, 4.2vw, 3.8rem);
     font-weight: 900;
-    line-height: 0.98;
+    line-height: 0.96;
     text-transform: uppercase;
     color: #ffffff;
-    margin: 0 0 18px;
+    margin: 0 0 16px;
   }
 
-  .shuvo-hero__name span {
+  #shuvo-hero-force .shuvo-name span {
     color: var(--shuvo-accent);
     transition: color 0.7s ease;
   }
 
-  .shuvo-hero__role {
-    font-size: 0.9rem;
+  #shuvo-hero-force .shuvo-role {
+    font-size: 0.88rem;
     font-weight: 700;
     letter-spacing: 0.12em;
     text-transform: uppercase;
@@ -79,19 +83,19 @@
     transition: color 0.7s ease;
   }
 
-  .shuvo-hero__desc {
+  #shuvo-hero-force .shuvo-desc {
     max-width: 34ch;
     font-size: 0.95rem;
     line-height: 1.55;
-    color: rgba(255, 255, 255, 0.82);
-    margin-bottom: 22px;
+    color: rgba(255, 255, 255, 0.84);
+    margin: 0 0 22px;
   }
 
-  .shuvo-hero__btn {
+  #shuvo-hero-force .shuvo-btn {
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    padding: 12px 22px;
+    padding: 12px 24px;
     border-radius: 999px;
     background: var(--shuvo-accent);
     color: #000000;
@@ -100,22 +104,22 @@
     transition: background 0.7s ease;
   }
 
-  .shuvo-hero__center {
+  #shuvo-hero-force .shuvo-center {
     display: flex;
     justify-content: center;
     align-items: flex-end;
     align-self: stretch;
   }
 
-  .shuvo-hero__portrait {
+  #shuvo-hero-force .shuvo-portrait {
     max-height: 78vh;
     width: auto;
     max-width: 100%;
     object-fit: contain;
-    filter: contrast(1.06) drop-shadow(0 18px 40px rgba(0, 0, 0, 0.85));
+    filter: contrast(1.06) drop-shadow(0 18px 42px rgba(0, 0, 0, 0.88));
   }
 
-  .shuvo-hero__right {
+  #shuvo-hero-force .shuvo-right {
     display: flex;
     flex-direction: column;
     align-items: flex-end;
@@ -123,7 +127,7 @@
     text-align: right;
   }
 
-  .shuvo-hero__stat-num {
+  #shuvo-hero-force .shuvo-stat-num {
     font-size: clamp(2rem, 3.4vw, 3rem);
     font-weight: 900;
     color: var(--shuvo-accent);
@@ -131,35 +135,35 @@
     transition: color 0.7s ease;
   }
 
-  .shuvo-hero__stat-label {
+  #shuvo-hero-force .shuvo-stat-label {
     font-size: 0.75rem;
     letter-spacing: 0.08em;
     text-transform: uppercase;
-    color: rgba(255, 255, 255, 0.75);
+    color: rgba(255, 255, 255, 0.76);
   }
 
-  .shuvo-hero__hire {
+  #shuvo-hero-force .shuvo-hire {
     margin-top: 8px;
-    padding: 10px 20px;
+    padding: 10px 22px;
     border-radius: 999px;
     border: 1px solid var(--shuvo-accent);
     color: #ffffff;
-    background: rgba(0, 0, 0, 0.65);
+    background: rgba(0, 0, 0, 0.72);
     text-decoration: none;
     font-weight: 700;
     transition: border-color 0.7s ease;
   }
 
   @media (max-width: 900px) {
-    .shuvo-hero {
+    #shuvo-hero-force {
       grid-template-columns: 1fr;
       text-align: center;
     }
-    .shuvo-hero__right {
+    #shuvo-hero-force .shuvo-right {
       align-items: center;
       text-align: center;
     }
-    .shuvo-hero__desc {
+    #shuvo-hero-force .shuvo-desc {
       margin-inline: auto;
     }
   }
@@ -167,15 +171,57 @@
 
 <script>
   (function () {
-    const root = document.documentElement;
-    let isGold = true;
-    function applyAccent() {
-      root.style.setProperty("--shuvo-accent", isGold ? "#FFD700" : "#FF1E38");
-      root.style.setProperty("--shuvo-accent-soft", isGold ? "rgba(255, 215, 0, 0.28)" : "rgba(255, 30, 56, 0.28)");
+    function mountHero() {
+      if (document.getElementById("shuvo-hero-force")) return;
+      var root = document.getElementById("root");
+      var section = document.createElement("section");
+      section.id = "shuvo-hero-force";
+      section.innerHTML =
+        '<div class="shuvo-word" aria-hidden="true">SHUVO</div>' +
+        '<div class="shuvo-col">' +
+          '<div class="shuvo-eyebrow">Hello, I\'m</div>' +
+          '<h1 class="shuvo-name">SHUVO <span>DAS</span></h1>' +
+          '<div class="shuvo-role">Web Developer, E-Commerce Specialist &amp; SEO Trainer</div>' +
+          '<p class="shuvo-desc">Learning something new every day. WordPress, WooCommerce, Technical SEO &amp; AEO/GEO.</p>' +
+          '<a class="shuvo-btn" href="#work">See My Work ↓</a>' +
+        '</div>' +
+        '<div class="shuvo-col shuvo-center">' +
+          '<img class="shuvo-portrait" src="https://via.placeholder.com/520x680.png?text=SHUVO+PHOTO" alt="Shuvo Das" />' +
+        '</div>' +
+        '<div class="shuvo-col shuvo-right">' +
+          '<div><div class="shuvo-stat-num">600h</div><div class="shuvo-stat-label">Freelancing Training</div></div>' +
+          '<div><div class="shuvo-stat-num">100%</div><div class="shuvo-stat-label">SEO &amp; Speed Focus</div></div>' +
+          '<a class="shuvo-hire" href="#contact">Hire me ↗</a>' +
+        '</div>';
+
+      if (root && root.parentNode) {
+        root.parentNode.insertBefore(section, root);
+      } else {
+        document.body.prepend(section);
+      }
+    }
+
+    var isGold = true;
+    function switchAccent() {
+      var el = document.documentElement;
+      if (isGold) {
+        el.style.setProperty("--shuvo-accent", "#FFD700");
+        el.style.setProperty("--shuvo-accent-soft", "rgba(255, 215, 0, 0.28)");
+      } else {
+        el.style.setProperty("--shuvo-accent", "#FF1E38");
+        el.style.setProperty("--shuvo-accent-soft", "rgba(255, 30, 56, 0.28)");
+      }
       isGold = !isGold;
     }
-    applyAccent();
-    setInterval(applyAccent, 6000);
+
+    mountHero();
+    switchAccent();
+    setInterval(switchAccent, 6000);
+
+    var observer = new MutationObserver(function () {
+      mountHero();
+    });
+    observer.observe(document.body, { childList: true, subtree: false });
   })();
 </script>
   <head>
